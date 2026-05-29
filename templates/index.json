@@ -1,0 +1,183 @@
+{
+  "sections": {
+    "hero-banner": {
+      "type": "hero-banner",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "label": "New Collection 2024",
+            "title": "Discover Your\nUnique Style",
+            "subtitle": "Explore our latest arrivals and find your perfect look. Quality fashion for every occasion.",
+            "button_1_label": "Shop Now",
+            "button_1_link": "/collections/all",
+            "button_1_style": "white",
+            "button_2_label": "View Lookbook",
+            "button_2_link": "/pages/lookbook",
+            "button_2_style": "outline",
+            "overlay_opacity": 40,
+            "content_position": "left"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "label": "Summer Sale",
+            "title": "Up to 50% Off\nSelect Styles",
+            "subtitle": "Limited time offer — shop before it's gone.",
+            "button_1_label": "Shop Sale",
+            "button_1_link": "/collections/sale",
+            "button_1_style": "accent",
+            "button_2_label": "All Collections",
+            "button_2_link": "/collections",
+            "button_2_style": "outline",
+            "overlay_opacity": 45,
+            "content_position": "center"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2"],
+      "settings": {
+        "height": "tall"
+      }
+    },
+    "features-strip": {
+      "type": "features-strip",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "shipping", "title": "Free Shipping", "description": "On all orders over $100" } },
+        "f2": { "type": "feature", "settings": { "icon": "return", "title": "Easy Returns", "description": "30 days return policy" } },
+        "f3": { "type": "feature", "settings": { "icon": "secure", "title": "Secure Payment", "description": "100% protected payments" } },
+        "f4": { "type": "feature", "settings": { "icon": "support", "title": "24/7 Support", "description": "Dedicated support team" } }
+      },
+      "block_order": ["f1","f2","f3","f4"],
+      "settings": {}
+    },
+    "category-grid": {
+      "type": "category-grid",
+      "blocks": {
+        "cat-1": { "type": "category", "settings": { "name": "Women", "count": "248", "bg_color": "#f5e6d3" } },
+        "cat-2": { "type": "category", "settings": { "name": "Men", "count": "186", "bg_color": "#d3e0f5" } },
+        "cat-3": { "type": "category", "settings": { "name": "Kids", "count": "94", "bg_color": "#d3f5d6" } },
+        "cat-4": { "type": "category", "settings": { "name": "Accessories", "count": "157", "bg_color": "#f5d3e8" } },
+        "cat-5": { "type": "category", "settings": { "name": "Shoes", "count": "203", "bg_color": "#f5f0d3" } },
+        "cat-6": { "type": "category", "settings": { "name": "Sale", "count": "75", "bg_color": "#f5d3d3" } }
+      },
+      "block_order": ["cat-1","cat-2","cat-3","cat-4","cat-5","cat-6"],
+      "settings": {
+        "label": "Collections",
+        "title": "Shop by Category"
+      }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "blocks": {
+        "tab-1": { "type": "tab", "settings": { "tab_label": "New Arrivals" } },
+        "tab-2": { "type": "tab", "settings": { "tab_label": "Best Sellers" } },
+        "tab-3": { "type": "tab", "settings": { "tab_label": "On Sale" } }
+      },
+      "block_order": ["tab-1","tab-2","tab-3"],
+      "settings": {
+        "title": "Featured Products",
+        "show_tabs": true,
+        "products_count": 8,
+        "products_per_row": 4,
+        "show_view_all": true,
+        "view_all_text": "View All Products",
+        "view_all_link": "/collections/all"
+      }
+    },
+    "promotional-banners": {
+      "type": "promotional-banners",
+      "blocks": {
+        "banner-1": {
+          "type": "banner",
+          "settings": {
+            "tag": "Women's Collection",
+            "title": "New Season Arrivals",
+            "link_text": "Shop Women",
+            "bg_color": "#2c3e50",
+            "ratio": ""
+          }
+        },
+        "banner-2": {
+          "type": "banner",
+          "settings": {
+            "tag": "Men's Collection",
+            "title": "Classic & Modern",
+            "link_text": "Shop Men",
+            "bg_color": "#1a1a2e",
+            "ratio": ""
+          }
+        }
+      },
+      "block_order": ["banner-1","banner-2"],
+      "settings": {
+        "layout": "2",
+        "title": "",
+        "bg_alt": false
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "Absolutely love the quality of the products. Fast shipping and excellent customer service. Will definitely be ordering again!",
+            "name": "Sarah Johnson",
+            "role": "Verified Buyer",
+            "avatar_color": "#D4A853"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "The best online shopping experience I've had. The clothes fit perfectly and the packaging was beautiful. Highly recommended!",
+            "name": "Michael Chen",
+            "role": "Verified Buyer",
+            "avatar_color": "#3B82F6"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "review": "Outstanding quality and the customer support team went above and beyond. This is now my go-to store for all my fashion needs.",
+            "name": "Emma Williams",
+            "role": "Verified Buyer",
+            "avatar_color": "#10B981"
+          }
+        }
+      },
+      "block_order": ["r1","r2","r3"],
+      "settings": {
+        "label": "Happy Customers",
+        "title": "What Our Customers Say"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "label": "Newsletter",
+        "title": "Subscribe & Save 10%",
+        "subtitle": "Join our newsletter and get exclusive deals, early access to new arrivals, and style inspiration.",
+        "placeholder": "Your email address",
+        "button_text": "Subscribe",
+        "disclaimer": "No spam. Unsubscribe anytime.",
+        "bg_color": "#000000",
+        "accent_color": "#D4A853"
+      }
+    }
+  },
+  "order": [
+    "hero-banner",
+    "features-strip",
+    "category-grid",
+    "featured-collection",
+    "promotional-banners",
+    "testimonials",
+    "newsletter"
+  ]
+}

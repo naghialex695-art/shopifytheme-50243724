@@ -1,0 +1,106 @@
+<header class="site-header" role="banner">
+  <div class="header__inner">
+
+    <!-- Burger -->
+    <button class="header__burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Logo -->
+    <a href="/" class="header__logo">
+      {% if section.settings.logo != blank %}
+        <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" width="160" height="40">
+      {% else %}
+        {{ shop.name }}
+      {% endif %}
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="header__nav" aria-label="Main navigation">
+      <ul class="nav__list">
+        {% for link in section.settings.menu.links %}
+          <li class="nav__item">
+            {% if link.links.size > 0 %}
+              <button class="nav__link" aria-haspopup="true">
+                {{ link.title }}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              {% if link.links.size > 6 %}
+                <div class="nav__mega">
+                  {% assign col_size = link.links.size | divided_by: 3 | ceil %}
+                  {% assign cols = link.links | in_groups_of: col_size, fill_with: false %}
+                  {% for col in cols %}
+                    <div class="nav__mega-col">
+                      {% for item in col %}
+                        {% if item %}
+                          <a href="{{ item.url }}" class="nav__dropdown-link">{{ item.title }}</a>
+                        {% endif %}
+                      {% endfor %}
+                    </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <div class="nav__dropdown">
+                  {% for child in link.links %}
+                    <a href="{{ child.url }}" class="nav__dropdown-link">{{ child.title }}</a>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% else %}
+              <a href="{{ link.url }}" class="nav__link{% if link.active %} active{% endif %}">{{ link.title }}</a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <!-- Icons -->
+    <div class="header__icons">
+      {% if section.settings.show_search %}
+        <button class="header__icon js-search-trigger" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      {% endif %}
+
+      {% if section.settings.show_account %}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__icon" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </a>
+      {% endif %}
+
+      {% if section.settings.show_wishlist %}
+        <a href="/pages/wishlist" class="header__icon" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </a>
+      {% endif %}
+
+      <button class="header__icon js-cart-trigger" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-count" style="display:none;">0</span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image" },
+    { "type": "link_list", "id": "menu", "label": "Navigation menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_search", "label": "Show search", "default": true },
+    { "type": "checkbox", "id": "show_account", "label": "Show account icon", "default": true },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist icon", "default": true }
+  ],
+  "presets": [{ "name": "Header" }]
+}
+{% endschema %}

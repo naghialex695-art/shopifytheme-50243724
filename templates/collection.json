@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "collection-main": {
+      "type": "collection-main",
+      "settings": {
+        "show_filter": true,
+        "show_sort": true,
+        "products_per_page": 16,
+        "default_view": "grid"
+      }
+    }
+  },
+  "order": ["collection-main"]
+}

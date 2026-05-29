@@ -1,0 +1,45 @@
+<div class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart" aria-modal="true">
+  <div class="cart-drawer__header">
+    <h2 class="cart-drawer__title">
+      Shopping Bag
+      <span class="cart-count" style="display:none; background: var(--color-accent); color: #fff; font-size: 0.75rem; padding: 2px 8px; border-radius: 50px; margin-left: 8px;">0</span>
+    </h2>
+    <button class="cart-drawer__close" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="cart-drawer__items">
+    <div class="cart-drawer__empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2 3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+      <h4>Your cart is empty</h4>
+      <p>Looks like you haven't added anything yet.</p>
+      <a href="/collections/all" class="btn btn--primary">Shop Now</a>
+    </div>
+  </div>
+
+  <div class="cart-drawer__footer" style="display:none;">
+    <div class="cart-free-shipping">
+      Add <strong>$100.00</strong> more for free shipping!
+      <div class="shipping-bar">
+        <div class="shipping-bar__fill" style="width: 0%;"></div>
+      </div>
+    </div>
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span class="price">$0.00</span>
+    </div>
+    <a href="/cart" class="btn btn--primary btn--full cart-drawer__checkout">
+      Checkout
+    </a>
+    <a href="/cart" style="display: block; text-align: center; font-size: 0.8125rem; color: var(--color-text-muted); margin-top: 12px; text-decoration: underline;">
+      View Cart
+    </a>
+  </div>
+</div>

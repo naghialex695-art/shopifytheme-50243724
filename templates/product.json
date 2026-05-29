@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "product-main": {
+      "type": "product-main",
+      "settings": {
+        "show_vendor": true,
+        "show_rating": true,
+        "show_share": true
+      }
+    },
+    "related-products": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "You May Also Like",
+        "show_tabs": false,
+        "products_count": 4,
+        "products_per_row": 4,
+        "show_view_all": false
+      }
+    }
+  },
+  "order": ["product-main", "related-products"]
+}

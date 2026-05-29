@@ -1,0 +1,31 @@
+{
+  "general": {
+    "newsletter_form": {
+      "title": "Newsletter",
+      "description": "Primește oferte speciale și previzualizări ale produselor noi.",
+      "email_placeholder": "Adresă de email",
+      "submit": "Abonează-te",
+      "success": "Mulțumim că te-ai abonat!"
+    },
+    "search": {
+      "search": "Caută",
+      "no_results_html": "Nu s-au găsit rezultate pentru <strong>\"{{ terms }}\"</strong>."
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Coșul tău",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizează comanda",
+      "empty": "Coșul tău este gol.",
+      "update": "Actualizează",
+      "remove": "Șterge"
+    }
+  },
+  "products": {
+    "product": {
+      "sold_out": "Stoc epuizat",
+      "add_to_cart": "Adaugă în coș"
+    }
+  }
+}

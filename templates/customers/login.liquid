@@ -1,0 +1,37 @@
+{% layout 'theme' %}
+<section class="section" style="min-height: 70vh; display: flex; align-items: center;">
+  <div class="container">
+    <div style="max-width: 440px; margin: 0 auto; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--border-radius-lg); padding: 48px;">
+      <h1 style="margin-bottom: 8px; font-size: 1.75rem;">Sign In</h1>
+      <p style="color: var(--color-text-muted); margin-bottom: 32px;">Welcome back! Please sign in to your account.</p>
+
+      {% form 'customer_login' %}
+        {% if form.errors %}
+          <div style="background: #FEF2F2; border: 1px solid #FECACA; border-radius: var(--border-radius); padding: 12px 16px; margin-bottom: 24px; color: var(--color-error); font-size: 0.875rem;">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div style="margin-bottom: 16px;">
+          <label for="customer-email" style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px;">Email</label>
+          <input type="email" name="customer[email]" id="customer-email" autocomplete="email" autocorrect="off" autocapitalize="off" placeholder="your@email.com"
+            style="width: 100%; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: var(--border-radius); font-size: 0.9375rem; font-family: inherit; transition: border-color 0.2s;"
+            onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+        </div>
+        <div style="margin-bottom: 8px;">
+          <label for="customer-password" style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px;">Password</label>
+          <input type="password" name="customer[password]" id="customer-password" autocomplete="current-password" placeholder="••••••••"
+            style="width: 100%; padding: 12px 16px; border: 1px solid var(--color-border); border-radius: var(--border-radius); font-size: 0.9375rem; font-family: inherit; transition: border-color 0.2s;"
+            onfocus="this.style.borderColor='var(--color-primary)'" onblur="this.style.borderColor='var(--color-border)'">
+        </div>
+        <div style="text-align: right; margin-bottom: 24px;">
+          <a href="/account/login#recover" style="font-size: 0.8125rem; color: var(--color-accent);">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full btn--lg">Sign In</button>
+        <p style="text-align: center; margin-top: 20px; font-size: 0.875rem; color: var(--color-text-muted);">
+          Don't have an account? <a href="{{ routes.account_register_url }}" style="color: var(--color-accent); font-weight: 600;">Create one</a>
+        </p>
+      {% endform %}
+    </div>
+  </div>
+</section>

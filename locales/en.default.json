@@ -1,0 +1,182 @@
+{
+  "general": {
+    "password_page": {
+      "password_prompt": "Enter store password",
+      "login_form_heading": "Enter store using password",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Your password",
+      "login_form_submit": "Enter",
+      "admin_link_html": "Are you the store owner? <a href=\"/admin\" target=\"_blank\">Log in here</a>.",
+      "powered_by_shopify_html": "This shop will be powered by {{ shopify }}"
+    },
+    "newsletter_form": {
+      "title": "Newsletter",
+      "description": "Receive special offers and first look at new products.",
+      "email_placeholder": "Email address",
+      "submit": "Subscribe",
+      "success": "Thanks for subscribing!"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page_number }}"
+    },
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "search": {
+      "search": "Search",
+      "no_results_html": "No results found for <strong>\"{{ terms }}\"</strong>."
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Cart",
+      "subtotal": "Subtotal",
+      "checkout": "Check Out",
+      "empty": "Your cart is currently empty.",
+      "continue_browsing_html": "Continue browsing <a href=\"/\">here</a>.",
+      "update": "Update",
+      "remove": "Remove",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes and <a href=\"{{ link }}\">shipping policy</a> calculated at checkout."
+    }
+  },
+  "products": {
+    "product": {
+      "sold_out": "Sold Out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "quantity": {
+        "title": "Quantity",
+        "increase": "Increase quantity",
+        "decrease": "Decrease quantity",
+        "input": "Quantity"
+      },
+      "add_to_cart": "Add to Cart",
+      "description": "Description",
+      "metafield_labels": {
+        "material": "Material",
+        "care_instructions": "Care Instructions"
+      },
+      "shipping": {
+        "title": "Shipping"
+      },
+      "inventory": {
+        "in_stock": "In stock",
+        "out_of_stock": "Out of stock",
+        "one_left": "1 left!",
+        "many_in_stock": "{{ quantity }} in stock"
+      },
+      "media": {
+        "play_video": "Play video",
+        "pause_video": "Pause video",
+        "open_media": "Open media",
+        "close_media": "Close media"
+      },
+      "pickup_availability": {
+        "pickup_available": "Pickup available at {{ location_name }}",
+        "pickup_unavailable": "Pickup unavailable at {{ location_name }}",
+        "view_store_info": "View store information",
+        "check_availability": "Check availability at other stores"
+      },
+      "share": {
+        "share": "Share",
+        "share_on_facebook": "Share on Facebook",
+        "share_on_twitter": "Share on Twitter",
+        "share_on_pinterest": "Pin on Pinterest",
+        "link_copied_to_clipboard": "Link copied to clipboard"
+      }
+    }
+  },
+  "collections": {
+    "sorting": {
+      "title": "Sort by",
+      "manual": "Featured",
+      "best-selling": "Best selling",
+      "title-ascending": "Alphabetically, A-Z",
+      "title-descending": "Alphabetically, Z-A",
+      "price-ascending": "Price, low to high",
+      "price-descending": "Price, high to low",
+      "created-ascending": "Date, old to new",
+      "created-descending": "Date, new to old"
+    },
+    "filters": {
+      "title": "Filter By",
+      "label": "Filter",
+      "price_range": "Price",
+      "to": "To",
+      "clear": "Clear all filters",
+      "clear_filter": "Clear",
+      "apply": "Apply",
+      "count_results_html": "{{ count }} <span>{{ count_label }}</span>",
+      "results_count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Login",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign In",
+      "create_account": "Create account",
+      "forget": "Forgot your password?",
+      "guest_continue": "Continue as Guest"
+    },
+    "register": {
+      "title": "Create Account",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create",
+      "login_prompt_html": "Already have an account? {{ link }}"
+    },
+    "account": {
+      "title": "My Account",
+      "details": "Account Details",
+      "view_addresses": "View Addresses",
+      "return": "Return to Account Details"
+    },
+    "orders": {
+      "title": "Order History",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment Status",
+      "fulfillment_status": "Fulfillment Status",
+      "total": "Total"
+    },
+    "order": {
+      "title": "Order",
+      "date_html": "Placed on <strong>{{ date }}</strong>",
+      "cancelled_html": "Cancelled on <strong>{{ date }}</strong>",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "reorder": "Reorder"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "open": "Open",
+    "search": "Search",
+    "cart": "Cart",
+    "wishlist": "Wishlist",
+    "account": "Account",
+    "menu": "Menu",
+    "close_menu": "Close menu",
+    "play_slideshow": "Play slideshow",
+    "pause_slideshow": "Pause slideshow",
+    "home": "Home"
+  },
+  "sections": {
+    "cart": {
+      "cart_error": "Unable to update item in cart.",
+      "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart."
+    }
+  }
+}

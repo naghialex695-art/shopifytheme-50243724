@@ -1,0 +1,26 @@
+{% comment %}Renders breadcrumb navigation{% endcomment %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span class="breadcrumb__sep" aria-hidden="true">/</span>
+  {% if template == 'product' %}
+    {% if collection %}
+      <a href="{{ collection.url }}">{{ collection.title }}</a>
+      <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    {% endif %}
+    <span aria-current="page">{{ product.title }}</span>
+  {% elsif template == 'collection' %}
+    <span aria-current="page">{{ collection.title }}</span>
+  {% elsif template == 'page' %}
+    <span aria-current="page">{{ page.title }}</span>
+  {% elsif template == 'blog' %}
+    <span aria-current="page">{{ blog.title }}</span>
+  {% elsif template == 'article' %}
+    <a href="{{ blog.url }}">{{ blog.title }}</a>
+    <span class="breadcrumb__sep" aria-hidden="true">/</span>
+    <span aria-current="page">{{ article.title }}</span>
+  {% elsif template == 'cart' %}
+    <span aria-current="page">Cart</span>
+  {% elsif template == 'search' %}
+    <span aria-current="page">Search</span>
+  {% endif %}
+</nav>

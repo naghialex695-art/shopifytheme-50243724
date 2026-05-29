@@ -1,0 +1,43 @@
+<nav class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Mobile navigation">
+  <div class="mobile-menu__header">
+    <a href="/" class="mobile-menu__logo">{{ shop.name }}</a>
+    <button class="mobile-menu__close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="mobile-menu__nav">
+    <ul>
+      {% for link in linklists['main-menu'].links %}
+        <li class="mobile-nav__item">
+          {% if link.links.size > 0 %}
+            <div class="mobile-nav__link">
+              <a href="{{ link.url }}">{{ link.title }}</a>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="mobile-nav__sub">
+              {% for child in link.links %}
+                <a href="{{ child.url }}">{{ child.title }}</a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div class="mobile-nav__link">
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            </div>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="mobile-menu__actions">
+    {% if customer %}
+      <a href="{{ routes.account_url }}" class="btn btn--outline btn--full">My Account</a>
+    {% else %}
+      <a href="{{ routes.account_login_url }}" class="btn btn--primary btn--full">Sign In</a>
+      <a href="{{ routes.account_register_url }}" class="btn btn--outline btn--full">Create Account</a>
+    {% endif %}
+  </div>
+</nav>

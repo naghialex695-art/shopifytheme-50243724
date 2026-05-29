@@ -1,0 +1,166 @@
+<!-- Collection Header -->
+<div class="collection-header">
+  <div class="container">
+    {% if collection.image %}
+      <img src="{{ collection.image | image_url: width: 1920 }}" alt="{{ collection.title | escape }}" loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.15;">
+    {% endif %}
+    <h1>{{ collection.title }}</h1>
+    {% if collection.description != blank %}
+      <p>{{ collection.description }}</p>
+    {% endif %}
+    {%- render 'breadcrumb' -%}
+  </div>
+</div>
+
+<div class="container">
+  <div class="collection-layout">
+
+    <!-- Sidebar Filters -->
+    {% if section.settings.show_filter %}
+      <aside class="collection-filters" aria-label="Filters">
+        <!-- Price Filter -->
+        <div class="filter-group">
+          <button class="filter-group__header" type="button">
+            Price
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="filter-options filter-group__options">
+            <div class="filter-price">
+              <input type="number" placeholder="Min" id="priceMin" min="0">
+              <input type="number" placeholder="Max" id="priceMax" min="0">
+            </div>
+            <button class="btn btn--outline btn--sm" style="margin-top: 10px; width: 100%;" onclick="applyPriceFilter()">Apply</button>
+          </div>
+        </div>
+
+        <!-- Availability -->
+        <div class="filter-group">
+          <button class="filter-group__header" type="button">
+            Availability
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="filter-options filter-group__options">
+            <label class="filter-option">
+              <input type="checkbox" name="availability" value="in_stock"> In Stock
+              <span class="filter-option__count">{{ collection.products_count }}</span>
+            </label>
+            <label class="filter-option">
+              <input type="checkbox" name="availability" value="out_of_stock"> Out of Stock
+            </label>
+          </div>
+        </div>
+
+        <!-- Size Filter -->
+        {% assign size_values = '' %}
+        {% for product in collection.products %}
+          {% for variant in product.variants %}
+            {% if product.options contains 'Size' %}
+              {% assign size_idx = product.options | index: 'Size' %}
+              {% assign size_val = variant.options[size_idx] %}
+              {% unless size_values contains size_val %}
+                {% assign size_values = size_values | append: size_val | append: '|' %}
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+        {% if size_values != '' %}
+          <div class="filter-group">
+            <button class="filter-group__header" type="button">
+              Size
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="filter-options filter-group__options">
+              {% assign sizes = size_values | split: '|' %}
+              {% for size in sizes %}
+                {% if size != '' %}
+                  <label class="filter-option">
+                    <input type="checkbox" name="size" value="{{ size }}"> {{ size }}
+                  </label>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+      </aside>
+    {% endif %}
+
+    <!-- Products -->
+    <div class="collection-content">
+      <div class="collection-toolbar">
+        <p class="collection-count">{{ collection.products_count }} products</p>
+        <div class="collection-sort">
+          <label for="sortBy" class="visually-hidden">Sort by</label>
+          <select id="sortBy" class="js-collection-sort">
+            <option value="manual"{% if collection.sort_by == 'manual' %} selected{% endif %}>Featured</option>
+            <option value="best-selling"{% if collection.sort_by == 'best-selling' %} selected{% endif %}>Best Selling</option>
+            <option value="title-ascending"{% if collection.sort_by == 'title-ascending' %} selected{% endif %}>A-Z</option>
+            <option value="title-descending"{% if collection.sort_by == 'title-descending' %} selected{% endif %}>Z-A</option>
+            <option value="price-ascending"{% if collection.sort_by == 'price-ascending' %} selected{% endif %}>Price: Low to High</option>
+            <option value="price-descending"{% if collection.sort_by == 'price-descending' %} selected{% endif %}>Price: High to Low</option>
+            <option value="created-descending"{% if collection.sort_by == 'created-descending' %} selected{% endif %}>Newest</option>
+          </select>
+          <div class="view-toggle">
+            <button class="view-btn active" data-view="grid" aria-label="Grid view">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+            <button class="view-btn" data-view="list" aria-label="List view">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="products-grid collection-products">
+        {% paginate collection.products by section.settings.products_per_page %}
+          {% for product in collection.products %}
+            {%- render 'product-card', product: product -%}
+          {% else %}
+            <p style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--color-text-muted);">No products found in this collection.</p>
+          {% endfor %}
+        {% endpaginate %}
+      </div>
+
+      {% paginate collection.products by section.settings.products_per_page %}
+        {% if paginate.pages > 1 %}
+          <div class="pagination" role="navigation" aria-label="Pagination">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}" class="page-link" aria-label="Previous page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
+              </a>
+            {% endif %}
+            {% for part in paginate.parts %}
+              {% if part.is_link %}
+                <a href="{{ part.url }}" class="page-link{% if part.title == paginate.current_page %} active{% endif %}">{{ part.title }}</a>
+              {% else %}
+                {% if part.title == paginate.current_page %}
+                  <span class="page-link active" aria-current="page">{{ part.title }}</span>
+                {% else %}
+                  <span class="page-link" style="cursor:default;">{{ part.title }}</span>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}" class="page-link" aria-label="Next page">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "checkbox", "id": "show_filter", "label": "Show sidebar filters", "default": true },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort dropdown", "default": true },
+    { "type": "range", "id": "products_per_page", "min": 12, "max": 48, "step": 4, "label": "Products per page", "default": 16 },
+    { "type": "select", "id": "default_view", "label": "Default view", "options": [{ "value": "grid", "label": "Grid" }, { "value": "list", "label": "List" }], "default": "grid" }
+  ],
+  "presets": [{ "name": "Collection" }]
+}
+{% endschema %}

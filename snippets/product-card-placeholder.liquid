@@ -1,0 +1,19 @@
+{% comment %}Renders a placeholder product card for empty collections{% endcomment %}
+{% assign placeholder_index = forloop.index | modulo: 6 | plus: 1 %}
+<div class="product-card">
+  <div class="product-card__media">
+    {{ 'product-' | append: placeholder_index | placeholder_svg_tag: 'img-primary' }}
+    <div class="product-card__badges">
+      <span class="badge badge--new">New</span>
+    </div>
+    <button class="product-card__add-to-cart">Add to Cart</button>
+  </div>
+  <div class="product-card__info">
+    <p class="product-card__vendor">Brand Name</p>
+    <h3 class="product-card__title"><a href="#">Sample Product Name</a></h3>
+    <div class="product-card__price">
+      <span class="price sale-price">$49.99</span>
+      <span class="compare-price">$79.99</span>
+    </div>
+  </div>
+</div>

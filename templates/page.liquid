@@ -1,0 +1,14 @@
+{% layout 'theme' %}
+<div class="page-hero">
+  <div class="container">
+    {%- render 'breadcrumb' -%}
+    <h1>{{ page.title }}</h1>
+  </div>
+</div>
+<section class="page-content">
+  <div class="container">
+    <div class="page-content__inner">
+      {{ page.content }}
+    </div>
+  </div>
+</section>

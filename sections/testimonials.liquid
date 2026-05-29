@@ -1,0 +1,79 @@
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-title">
+      {% if section.settings.label != blank %}<span class="section-label">{{ section.settings.label }}</span>{% endif %}
+      {% if section.settings.title != blank %}<h2>{{ section.settings.title }}</h2>{% endif %}
+      {% if section.settings.subtitle != blank %}<p>{{ section.settings.subtitle }}</p>{% endif %}
+    </div>
+
+    <div class="testimonials__grid">
+      {% for block in section.blocks %}
+        {% if block.type == 'review' %}
+          <div class="testimonial-card" {{ block.shopify_attributes }}>
+            <div class="testimonial-card__stars">
+              {% assign stars = block.settings.rating | plus: 0 %}
+              {% for i in (1..5) %}
+                {% if i <= stars %}
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {% else %}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <p class="testimonial-card__text">"{{ block.settings.review }}"</p>
+            <div class="testimonial-card__author">
+              {% if block.settings.avatar != blank %}
+                <img class="testimonial-card__avatar" src="{{ block.settings.avatar | image_url: width: 80 }}" alt="{{ block.settings.name | escape }}" width="44" height="44">
+              {% else %}
+                <div class="testimonial-card__avatar" style="background: {{ block.settings.avatar_color }}; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 1rem;">
+                  {{ block.settings.name | slice: 0 }}
+                </div>
+              {% endif %}
+              <div>
+                <div class="testimonial-card__name">{{ block.settings.name }}</div>
+                {% if block.settings.role != blank %}
+                  <div class="testimonial-card__role">{{ block.settings.role }}</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Happy Customers" },
+    { "type": "text", "id": "title", "label": "Title", "default": "What Our Customers Say" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "label": "Rating", "default": 5 },
+        { "type": "textarea", "id": "review", "label": "Review text", "default": "Absolutely love the quality of the products. Fast shipping and excellent customer service. Will definitely be ordering again!" },
+        { "type": "image_picker", "id": "avatar", "label": "Avatar image" },
+        { "type": "color", "id": "avatar_color", "label": "Avatar fallback color", "default": "#D4A853" },
+        { "type": "text", "id": "name", "label": "Customer name", "default": "Sarah Johnson" },
+        { "type": "text", "id": "role", "label": "Title / location", "default": "Verified Buyer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "review", "settings": { "review": "Absolutely love the quality of the products. Fast shipping and excellent customer service. Will definitely be ordering again!", "name": "Sarah Johnson", "role": "Verified Buyer", "avatar_color": "#D4A853" } },
+        { "type": "review", "settings": { "review": "The best online shopping experience I've had. The clothes fit perfectly and the packaging was beautiful. Highly recommended!", "name": "Michael Chen", "role": "Verified Buyer", "avatar_color": "#3B82F6" } },
+        { "type": "review", "settings": { "review": "Outstanding quality and the customer support team went above and beyond. This is now my go-to store for all my fashion needs.", "name": "Emma Williams", "role": "Verified Buyer", "avatar_color": "#10B981" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

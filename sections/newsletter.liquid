@@ -1,0 +1,66 @@
+<section class="section newsletter" style="background: {{ section.settings.bg_color }};">
+  <div class="container">
+    <div class="newsletter__inner">
+      {% if section.settings.label != blank %}
+        <span class="section-label" style="color: {{ section.settings.accent_color }};">{{ section.settings.label }}</span>
+      {% endif %}
+      {% if section.settings.title != blank %}
+        <h2>{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.subtitle != blank %}
+        <p>{{ section.settings.subtitle }}</p>
+      {% endif %}
+
+      {% form 'customer', id: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="newsletter__form">
+          <input
+            type="email"
+            name="contact[email]"
+            class="newsletter__input"
+            placeholder="{{ section.settings.placeholder | default: 'Your email address' }}"
+            required
+            autocomplete="email"
+          >
+          <button type="submit" class="newsletter__btn">
+            {{ section.settings.button_text | default: 'Subscribe' }}
+          </button>
+        </div>
+        {% if form.posted_successfully? %}
+          <p style="color: #4ade80; margin-top: 12px; font-size: 0.875rem;">{{ 'general.newsletter_form.success' | t }}</p>
+        {% endif %}
+      {% endform %}
+
+      {% if section.settings.disclaimer != blank %}
+        <p class="newsletter__disclaimer">{{ section.settings.disclaimer }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Subscribe & Save 10%" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Join our newsletter and get exclusive deals, early access to new arrivals, and style inspiration." },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "Your email address" },
+    { "type": "text", "id": "button_text", "label": "Button text", "default": "Subscribe" },
+    { "type": "text", "id": "disclaimer", "label": "Disclaimer text", "default": "No spam. Unsubscribe anytime." },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#000000" },
+    { "type": "color", "id": "accent_color", "label": "Accent/label color", "default": "#D4A853" }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter",
+      "settings": {
+        "label": "Newsletter",
+        "title": "Subscribe & Save 10%",
+        "subtitle": "Join our newsletter and get exclusive deals, early access to new arrivals, and style inspiration.",
+        "disclaimer": "No spam. Unsubscribe anytime."
+      }
+    }
+  ]
+}
+{% endschema %}

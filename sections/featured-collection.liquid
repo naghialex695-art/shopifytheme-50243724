@@ -1,0 +1,109 @@
+<section class="section featured-collection">
+  <div class="container">
+    <div class="section-title">
+      {% if section.settings.label != blank %}<span class="section-label">{{ section.settings.label }}</span>{% endif %}
+      {% if section.settings.title != blank %}<h2>{{ section.settings.title }}</h2>{% endif %}
+      {% if section.settings.subtitle != blank %}<p>{{ section.settings.subtitle }}</p>{% endif %}
+    </div>
+
+    {% if section.settings.show_tabs and section.blocks.size > 0 %}
+      <div class="featured-collection__tabs">
+        {% for block in section.blocks %}
+          {% if block.type == 'tab' %}
+            <button class="collection-tab{% if forloop.first %} active{% endif %}" data-tab="{{ forloop.index }}" {{ block.shopify_attributes }}>
+              {{ block.settings.tab_label }}
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {% for block in section.blocks %}
+        {% if block.type == 'tab' %}
+          <div class="collection-tab-panel{% if forloop.first %} active{% endif %}" data-panel="{{ forloop.index }}">
+            {% assign collection = collections[block.settings.collection] %}
+            {% if collection != blank %}
+              <div class="products-grid">
+                {% for product in collection.products limit: section.settings.products_per_row %}
+                  {%- render 'product-card', product: product -%}
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="products-grid">
+                {% for i in (1..section.settings.products_per_row) %}
+                  {%- render 'product-card-placeholder' -%}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+    {% elsif section.settings.collection != blank %}
+      {% assign collection = collections[section.settings.collection] %}
+      <div class="products-grid">
+        {% for product in collection.products limit: section.settings.products_count %}
+          {%- render 'product-card', product: product -%}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="products-grid">
+        {% for i in (1..8) %}
+          {%- render 'product-card-placeholder' -%}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_view_all and section.settings.view_all_link != blank %}
+      <div class="featured-collection__footer">
+        <a href="{{ section.settings.view_all_link }}" class="btn btn--outline btn--lg">
+          {{ section.settings.view_all_text | default: 'View All Products' }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "text", "id": "title", "label": "Section title", "default": "Featured Products" },
+    { "type": "text", "id": "subtitle", "label": "Subtitle" },
+    { "type": "checkbox", "id": "show_tabs", "label": "Show tabs", "default": false },
+    { "type": "collection", "id": "collection", "label": "Collection (no tabs)" },
+    {
+      "type": "range", "id": "products_count", "min": 4, "max": 16, "step": 4,
+      "label": "Products to show", "default": 8
+    },
+    {
+      "type": "range", "id": "products_per_row", "min": 3, "max": 5, "step": 1,
+      "label": "Products per row (desktop)", "default": 4
+    },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View All' button", "default": true },
+    { "type": "text", "id": "view_all_text", "label": "Button text", "default": "View All Products" },
+    { "type": "url", "id": "view_all_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Collection Tab",
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "New Arrivals" },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection",
+      "settings": { "title": "New Arrivals", "show_tabs": true },
+      "blocks": [
+        { "type": "tab", "settings": { "tab_label": "New Arrivals" } },
+        { "type": "tab", "settings": { "tab_label": "Best Sellers" } },
+        { "type": "tab", "settings": { "tab_label": "On Sale" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

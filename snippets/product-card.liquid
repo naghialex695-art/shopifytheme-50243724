@@ -1,0 +1,189 @@
+{% comment %}
+  Renders a product card.
+  Usage: {% render 'product-card', product: product %}
+{% endcomment %}
+
+{%- liquid
+  assign first_variant = product.first_available_variant | default: product.variants.first
+  assign product_url = product.url
+  assign has_second_image = false
+  if product.media.size > 1
+    assign has_second_image = true
+  endif
+  assign on_sale = false
+  if first_variant.compare_at_price > first_variant.price
+    assign on_sale = true
+  endif
+  assign sold_out = true
+  if product.available
+    assign sold_out = false
+  endif
+  assign discount_pct = 0
+  if on_sale and first_variant.compare_at_price > 0
+    assign discount_pct = first_variant.compare_at_price | minus: first_variant.price | times: 100 | divided_by: first_variant.compare_at_price
+  endif
+-%}
+
+<div class="product-card">
+  <div class="product-card__media">
+    <a href="{{ product_url }}" tabindex="-1">
+      {% if product.featured_image %}
+        <img
+          class="img-primary"
+          src="{{ product.featured_image | image_url: width: 600 }}"
+          alt="{{ product.featured_image.alt | escape }}"
+          loading="lazy"
+          width="600"
+          height="800"
+        >
+        {% if has_second_image %}
+          <img
+            class="img-hover"
+            src="{{ product.media[1].preview_image | image_url: width: 600 }}"
+            alt="{{ product.media[1].alt | escape }}"
+            loading="lazy"
+            width="600"
+            height="800"
+          >
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'img-primary placeholder-img' }}
+      {% endif %}
+    </a>
+
+    <!-- Badges -->
+    <div class="product-card__badges">
+      {% if sold_out %}
+        <span class="badge badge--soldout">Sold Out</span>
+      {% elsif on_sale %}
+        <span class="badge badge--sale">-{{ discount_pct }}%</span>
+      {% endif %}
+      {% if product.tags contains 'new' %}
+        <span class="badge badge--new">New</span>
+      {% endif %}
+      {% if product.tags contains 'hot' %}
+        <span class="badge badge--hot">Hot</span>
+      {% endif %}
+    </div>
+
+    <!-- Action buttons -->
+    <div class="product-card__actions">
+      <button
+        class="product-card__action"
+        data-wishlist="{{ product.id }}"
+        aria-label="Add to wishlist"
+        title="Add to wishlist"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+        </svg>
+      </button>
+      <button
+        class="product-card__action"
+        data-quick-view="{{ product_url }}"
+        aria-label="Quick view"
+        title="Quick view"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Quick Add -->
+    {% unless sold_out %}
+      <button
+        class="product-card__add-to-cart"
+        data-variant-id="{{ first_variant.id }}"
+        aria-label="Add {{ product.title | escape }} to cart"
+      >
+        Add to Cart
+      </button>
+    {% else %}
+      <button class="product-card__add-to-cart" disabled style="opacity: 0.6; cursor: default;">
+        Sold Out
+      </button>
+    {% endunless %}
+  </div>
+
+  <div class="product-card__info">
+    {% if product.vendor != blank %}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {% endif %}
+    <h3 class="product-card__title">
+      <a href="{{ product_url }}">{{ product.title }}</a>
+    </h3>
+    <div class="product-card__price">
+      {% if on_sale %}
+        <span class="price sale-price">{{ first_variant.price | money }}</span>
+        <span class="compare-price">{{ first_variant.compare_at_price | money }}</span>
+      {% else %}
+        <span class="price">
+          {% if product.price_varies %}
+            From {{ product.price_min | money }}
+          {% else %}
+            {{ product.price | money }}
+          {% endif %}
+        </span>
+      {% endif %}
+    </div>
+
+    {% if product.metafields.reviews.rating != blank %}
+      <div class="product-card__rating">
+        <div class="stars">
+          {% assign rating = product.metafields.reviews.rating.value | round %}
+          {% for i in (1..5) %}
+            {% if i <= rating %}
+              <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% if product.metafields.reviews.rating_count != blank %}
+          <span class="rating-count">({{ product.metafields.reviews.rating_count }})</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if product.options.size > 0 and product.has_only_default_variant == false %}
+      {% assign color_option_idx = nil %}
+      {% for option in product.options %}
+        {% assign option_downcase = option | downcase %}
+        {% if option_downcase == 'color' or option_downcase == 'colour' %}
+          {% assign color_option_idx = forloop.index0 %}
+        {% endif %}
+      {% endfor %}
+
+      {% if color_option_idx != nil %}
+        <div class="product-card__swatches">
+          {% assign colors_shown = 0 %}
+          {% for variant in product.variants %}
+            {% assign variant_color = variant.options[color_option_idx] %}
+            {% assign already_shown = false %}
+            {% for prev_variant in product.variants limit: forloop.index0 %}
+              {% if prev_variant.options[color_option_idx] == variant_color %}
+                {% assign already_shown = true %}
+                {% break %}
+              {% endif %}
+            {% endfor %}
+            {% unless already_shown %}
+              {% if colors_shown < 5 %}
+                <div
+                  class="swatch{% if forloop.first %} active{% endif %}"
+                  title="{{ variant_color }}"
+                  style="background-color: {{ variant_color | downcase | replace: ' ', '' }};"
+                  data-color="{{ variant_color }}"
+                ></div>
+                {% assign colors_shown = colors_shown | plus: 1 %}
+              {% endif %}
+            {% endunless %}
+          {% endfor %}
+          {% if product.variants.size > 5 %}
+            <span style="font-size: 0.75rem; color: var(--color-text-muted); align-self: center;">+{{ product.variants.size | minus: 5 }}</span>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

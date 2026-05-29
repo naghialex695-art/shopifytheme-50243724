@@ -1,0 +1,54 @@
+<section class="section collection-list-section">
+  <div class="container">
+    <div class="section-title">
+      {% if section.settings.label != blank %}<span class="section-label">{{ section.settings.label }}</span>{% endif %}
+      {% if section.settings.title != blank %}<h2>{{ section.settings.title }}</h2>{% endif %}
+    </div>
+    <div class="grid grid-4">
+      {% for block in section.blocks %}
+        {% if block.type == 'collection' %}
+          {% assign col = collections[block.settings.collection] %}
+          <a href="{{ col.url }}" class="promo-banner" {{ block.shopify_attributes }}>
+            {% if col.image %}
+              <img class="promo-banner__img" src="{{ col.image | image_url: width: 600 }}" alt="{{ col.title | escape }}" loading="lazy">
+            {% elsif block.settings.image != blank %}
+              <img class="promo-banner__img" src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ col.title | escape }}" loading="lazy">
+            {% else %}
+              <div class="promo-banner__img" style="background: #2c3e50;"></div>
+            {% endif %}
+            <div class="promo-banner__overlay"></div>
+            <div class="promo-banner__content">
+              <h4 class="promo-banner__title">{{ col.title | default: block.settings.title }}</h4>
+              <span class="promo-banner__link">
+                Shop Now
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection List",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Shop Collections" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Override image" },
+        { "type": "text", "id": "title", "label": "Override title" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection List" }]
+}
+{% endschema %}

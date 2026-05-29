@@ -1,0 +1,60 @@
+{% layout 'theme' %}
+<div class="page-hero">
+  <div class="container">
+    <h1>My Account</h1>
+    <p>Welcome back, {{ customer.first_name }}!</p>
+  </div>
+</div>
+<section class="section">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start;">
+      <!-- Sidebar -->
+      <nav style="background: var(--color-bg-alt); border-radius: var(--border-radius-lg); padding: 24px; border: 1px solid var(--color-border);">
+        <p style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); margin-bottom: 12px;">Account Menu</p>
+        <ul style="display: flex; flex-direction: column; gap: 4px;">
+          <li><a href="/account" style="display: block; padding: 10px 12px; border-radius: var(--border-radius); font-size: 0.9rem; font-weight: 500; background: var(--color-primary); color: #fff;">Orders</a></li>
+          <li><a href="/account/addresses" style="display: block; padding: 10px 12px; border-radius: var(--border-radius); font-size: 0.9rem; color: var(--color-text-muted);">Addresses</a></li>
+          <li><a href="/pages/wishlist" style="display: block; padding: 10px 12px; border-radius: var(--border-radius); font-size: 0.9rem; color: var(--color-text-muted);">Wishlist</a></li>
+          <li><a href="{{ routes.account_logout_url }}" style="display: block; padding: 10px 12px; border-radius: var(--border-radius); font-size: 0.9rem; color: var(--color-error);">Sign Out</a></li>
+        </ul>
+      </nav>
+      <!-- Orders -->
+      <div>
+        <h2 style="margin-bottom: 24px;">Order History</h2>
+        {% if customer.orders.size > 0 %}
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="border-bottom: 2px solid var(--color-border);">
+                <th style="padding: 12px 0; text-align: left; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">Order</th>
+                <th style="padding: 12px 0; text-align: left; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">Date</th>
+                <th style="padding: 12px 0; text-align: left; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">Status</th>
+                <th style="padding: 12px 0; text-align: left; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-muted);">Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for order in customer.orders %}
+                <tr style="border-bottom: 1px solid var(--color-border);">
+                  <td style="padding: 16px 0; font-weight: 600;">{{ order.name }}</td>
+                  <td style="padding: 16px 0; color: var(--color-text-muted);">{{ order.created_at | date: '%B %d, %Y' }}</td>
+                  <td style="padding: 16px 0;">
+                    <span style="padding: 4px 12px; border-radius: 50px; font-size: 0.75rem; font-weight: 600; background: var(--color-bg-alt); border: 1px solid var(--color-border);">{{ order.financial_status }}</span>
+                  </td>
+                  <td style="padding: 16px 0; font-weight: 600;">{{ order.total_price | money }}</td>
+                  <td style="padding: 16px 0;">
+                    <a href="{{ order.customer_url }}" style="font-size: 0.875rem; color: var(--color-accent); text-decoration: underline;">View</a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div style="text-align: center; padding: 60px 0; border: 1px dashed var(--color-border); border-radius: var(--border-radius-lg);">
+            <p style="color: var(--color-text-muted); margin-bottom: 24px;">You haven't placed any orders yet.</p>
+            <a href="/collections/all" class="btn btn--primary">Start Shopping</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

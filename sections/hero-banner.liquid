@@ -1,0 +1,130 @@
+<section class="hero hero--{{ section.settings.height }}" aria-label="Hero banner">
+  <div class="hero__slides">
+    {% for block in section.blocks %}
+      {% if block.type == 'slide' %}
+        <div class="hero__slide{% if forloop.first %} active{% endif %}" {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            <img class="hero__bg" src="{{ block.settings.image | image_url: width: 1920 }}" alt="{{ block.settings.title | escape }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" width="1920" height="800">
+          {% else %}
+            <div class="hero__bg" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);"></div>
+          {% endif %}
+
+          {% unless block.settings.overlay_opacity == 0 %}
+            <div class="hero__overlay" style="opacity: {{ block.settings.overlay_opacity | divided_by: 100.0 }};"></div>
+          {% endunless %}
+
+          <div class="container">
+            <div class="hero__content{% if block.settings.content_position == 'center' %} hero__content--center{% elsif block.settings.content_position == 'right' %} hero__content--right{% endif %}">
+              {% if block.settings.label != blank %}
+                <span class="hero__label">{{ block.settings.label }}</span>
+              {% endif %}
+              {% if block.settings.title != blank %}
+                <h1 class="hero__title">{{ block.settings.title }}</h1>
+              {% endif %}
+              {% if block.settings.subtitle != blank %}
+                <p class="hero__subtitle">{{ block.settings.subtitle }}</p>
+              {% endif %}
+              <div class="hero__actions">
+                {% if block.settings.button_1_label != blank %}
+                  <a href="{{ block.settings.button_1_link }}" class="btn btn--{{ block.settings.button_1_style }}">
+                    {{ block.settings.button_1_label }}
+                  </a>
+                {% endif %}
+                {% if block.settings.button_2_label != blank %}
+                  <a href="{{ block.settings.button_2_link }}" class="btn btn--{{ block.settings.button_2_style }}">
+                    {{ block.settings.button_2_label }}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if section.blocks.size > 1 %}
+    <div class="hero__arrows">
+      <button class="hero__arrow hero__arrow--prev" aria-label="Previous slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="hero__arrow hero__arrow--next" aria-label="Next slide">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+    <div class="hero__nav">
+      {% for block in section.blocks %}
+        {% if block.type == 'slide' %}
+          <button class="hero__nav-dot{% if forloop.first %} active{% endif %}" aria-label="Slide {{ forloop.index }}"></button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Banner height",
+      "options": [
+        { "value": "full", "label": "Full screen" },
+        { "value": "tall", "label": "Tall (700px)" },
+        { "value": "medium", "label": "Medium (540px)" }
+      ],
+      "default": "tall"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image" },
+        { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 5, "unit": "%", "label": "Overlay opacity", "default": 40 },
+        { "type": "select", "id": "content_position", "label": "Content position", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }, { "value": "right", "label": "Right" }], "default": "left" },
+        { "type": "text", "id": "label", "label": "Label", "default": "New Collection 2024" },
+        { "type": "textarea", "id": "title", "label": "Title", "default": "Discover Your\nUnique Style" },
+        { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Explore our latest arrivals and find your perfect look. Quality fashion for every occasion." },
+        { "type": "text", "id": "button_1_label", "label": "Button 1 label", "default": "Shop Now" },
+        { "type": "url", "id": "button_1_link", "label": "Button 1 link" },
+        { "type": "select", "id": "button_1_style", "label": "Button 1 style", "options": [{ "value": "primary", "label": "Primary (Black)" }, { "value": "white", "label": "White" }, { "value": "accent", "label": "Gold" }, { "value": "outline", "label": "Outline" }], "default": "white" },
+        { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "View Lookbook" },
+        { "type": "url", "id": "button_2_link", "label": "Button 2 link" },
+        { "type": "select", "id": "button_2_style", "label": "Button 2 style", "options": [{ "value": "primary", "label": "Primary (Black)" }, { "value": "white", "label": "White" }, { "value": "accent", "label": "Gold" }, { "value": "outline", "label": "Outline" }], "default": "outline" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        {
+          "type": "slide",
+          "settings": {
+            "label": "New Collection 2024",
+            "title": "Discover Your\nUnique Style",
+            "subtitle": "Explore our latest arrivals and find your perfect look.",
+            "button_1_label": "Shop Now",
+            "button_2_label": "View Lookbook"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "label": "Summer Sale",
+            "title": "Up to 50% Off\nSelect Styles",
+            "subtitle": "Limited time offer — shop before it's gone.",
+            "button_1_label": "Shop Sale",
+            "button_2_label": "All Collections"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
